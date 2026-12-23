@@ -1,2 +1,2 @@
-# meloit-site
+# omnisightit-site
 Website for OmniSight IT
