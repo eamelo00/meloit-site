@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Melo Technology Solutions LLC | Enterprise Infrastructure, Cybersecurity &amp; AI Solutions</title>
-  <meta name="description" content="US-Based enterprise IT infrastructure, cybersecurity advisory, and secure AI automation solutions. Serving clients nationwide." />
+  <title>OmniSight Technology Solutions LLC | Enterprise Infrastructure, Cybersecurity &amp; AI Solutions</title>
+  <meta name="description" content="OmniSight IT: senior engineers for IT infrastructure, cybersecurity and practical AI automation. US-based, working remotely and on-site nationwide." />
 
-  <!-- Google Fonts: Inter -->
+  <!-- Fonts: Geist + Geist Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,102 +18,84 @@
       theme: {
         extend: {
           colors: {
-            brand: {
-              navy: '#0A192F',
-              navyLight: '#0F2942',
-              cyan: '#00C2FF',
-              cyanDark: '#009ED1',
-              slate: '#4A5568',
-              lightBg: '#F4F7FA'
-            }
+            ink: { DEFAULT: '#0A1424', soft: '#101C2F', line: '#1E2B40' },
+            paper: '#F5F6F3',
+            line: '#E2E5E9',
+            muted: '#5B6675',
+            accent: { DEFAULT: '#00C2FF', deep: '#0086B3' }
           },
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
-          }
+            sans: ['Geist', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"Geist Mono"', 'ui-monospace', 'monospace']
+          },
+          letterSpacing: { tightest: '-0.035em' }
         }
       }
     };
   </script>
 
   <style>
-    /* Subtle geometric grid pattern for the Hero section */
-    .hero-grid {
-      background-image:
-        linear-gradient(to right, rgba(0, 194, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 194, 255, 0.06) 1px, transparent 1px);
-      background-size: 44px 44px;
-    }
-
-    /* Smooth card hover elevation */
-    .enterprise-card {
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .enterprise-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 35px -12px rgba(10, 25, 47, 0.12);
-      border-color: rgba(0, 194, 255, 0.45);
-    }
+    ::selection { background: #00C2FF; color: #0A1424; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform .2s ease; }
+    .service-row { transition: background-color .2s ease; }
   </style>
 </head>
-<body class="font-sans text-slate-800 bg-white antialiased overflow-x-hidden">
+<body class="font-sans text-ink bg-white antialiased overflow-x-hidden">
 
-  <!-- ==================== 1. STICKY TOP NAVIGATION ==================== -->
-  <header class="sticky top-0 z-50 bg-brand-navy/95 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+  <!-- ==================== NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 bg-ink/95 backdrop-blur border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-16">
 
-        <!-- Brand Logo (Inline SVG Shield & Network Node M) -->
-        <a href="#top" class="flex items-center gap-3 group focus:outline-none" aria-label="Melo Technology Solutions LLC Home">
-          <svg class="w-10 h-10 flex-shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
-            <!-- Outer Navy Shield -->
+        <a href="#top" class="flex items-center gap-3 focus:outline-none" aria-label="OmniSight Technology Solutions LLC Home">
+          <svg class="w-9 h-9 flex-shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M32 4L8 12.5V30.5C8 44.8 18.2 55.9 32 60C45.8 55.9 56 44.8 56 30.5V12.5L32 4Z" fill="#0F2942" stroke="#00C2FF" stroke-width="2.5" stroke-linejoin="round"/>
-            <!-- Inner Stylized Network M -->
-            <path d="M18 43V22L32 35L46 22V43" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M18 22L32 14L46 22" stroke="#00C2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
-            <!-- Network Nodes -->
-            <circle cx="18" cy="22" r="3" fill="#00C2FF"/>
-            <circle cx="46" cy="22" r="3" fill="#00C2FF"/>
-            <circle cx="32" cy="35" r="3.2" fill="#00C2FF"/>
-            <circle cx="18" cy="43" r="2.6" fill="#FFFFFF"/>
-            <circle cx="46" cy="43" r="2.6" fill="#FFFFFF"/>
-            <circle cx="32" cy="14" r="2.2" fill="#00C2FF"/>
+            <circle cx="32" cy="31" r="13" stroke="#FFFFFF" stroke-width="3.2"/>
+            <circle cx="32" cy="31" r="6.5" stroke="#00C2FF" stroke-width="2" opacity="0.85"/>
+            <circle cx="32" cy="18" r="3" fill="#00C2FF"/>
+            <circle cx="45" cy="31" r="3" fill="#00C2FF"/>
+            <circle cx="32" cy="44" r="2.6" fill="#FFFFFF"/>
+            <circle cx="19" cy="31" r="2.6" fill="#FFFFFF"/>
+            <circle cx="32" cy="31" r="3.2" fill="#00C2FF"/>
           </svg>
-          <div class="leading-tight">
-            <div class="text-white font-extrabold tracking-widest text-lg">MELO</div>
-            <div class="text-slate-300 font-medium tracking-[0.14em] text-[10px] uppercase">Technology Solutions</div>
+          <div class="leading-none">
+            <div class="text-white font-semibold tracking-[0.18em] text-[15px]">OMNISIGHT</div>
+            <div class="mt-1 text-slate-400 font-mono text-[10px] tracking-[0.12em] uppercase">Technology Solutions</div>
           </div>
         </a>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
-          <a href="#services" class="text-sm font-medium text-slate-300 hover:text-brand-cyan transition-colors">Services</a>
-          <a href="#about" class="text-sm font-medium text-slate-300 hover:text-brand-cyan transition-colors">About / Team</a>
-          <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-brand-cyan transition-colors">Contact</a>
-          <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand-cyan hover:bg-brand-cyanDark text-brand-navy font-semibold text-sm transition-colors shadow-sm">
-            Schedule a Consultation
+        <nav class="hidden md:flex items-center gap-9" aria-label="Main Navigation">
+          <a href="#services" class="text-[13px] text-slate-300 hover:text-white transition-colors">Services</a>
+          <a href="#approach" class="text-[13px] text-slate-300 hover:text-white transition-colors">Approach</a>
+          <a href="#about" class="text-[13px] text-slate-300 hover:text-white transition-colors">Team</a>
+          <a href="#faq" class="text-[13px] text-slate-300 hover:text-white transition-colors">FAQ</a>
+          <a href="#contact" class="inline-flex items-center px-4 py-2 rounded-md bg-white text-ink text-[13px] font-medium hover:bg-accent transition-colors">
+            Book a consultation
           </a>
         </nav>
 
-        <!-- Mobile Menu Button -->
-        <button id="mobileMenuBtn" type="button" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 focus:outline-none" aria-label="Toggle navigation menu" aria-expanded="false">
-          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        <button id="mobileMenuBtn" type="button" class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-slate-300 hover:text-white hover:bg-white/10 focus:outline-none" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
           </svg>
-          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden md:hidden bg-brand-navyLight border-t border-white/10">
-      <div class="px-4 py-4 space-y-2">
-        <a href="#services" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-brand-cyan hover:bg-white/5">Services</a>
-        <a href="#about" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-brand-cyan hover:bg-white/5">About / Team</a>
-        <a href="#contact" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-brand-cyan hover:bg-white/5">Contact</a>
-        <a href="#contact" class="mt-2 block w-full text-center px-4 py-3 rounded-lg bg-brand-cyan hover:bg-brand-cyanDark text-brand-navy font-semibold text-sm transition-colors">
-          Schedule a Consultation
+    <div id="mobileMenu" class="hidden md:hidden bg-ink border-t border-white/10">
+      <div class="px-5 py-4 space-y-1">
+        <a href="#services" class="block py-2.5 text-base text-slate-200 hover:text-white">Services</a>
+        <a href="#approach" class="block py-2.5 text-base text-slate-200 hover:text-white">Approach</a>
+        <a href="#about" class="block py-2.5 text-base text-slate-200 hover:text-white">Team</a>
+        <a href="#faq" class="block py-2.5 text-base text-slate-200 hover:text-white">FAQ</a>
+        <a href="#contact" class="mt-3 block w-full text-center px-4 py-3 rounded-md bg-white text-ink font-medium text-sm">
+          Book a consultation
         </a>
       </div>
     </div>
@@ -121,389 +103,435 @@
 
   <main id="top">
 
-    <!-- ==================== 2. HERO SECTION ==================== -->
-    <section class="relative bg-gradient-to-br from-brand-navy via-brand-navyLight to-[#071324] text-white overflow-hidden">
-      <!-- Geometric Grid Overlay -->
-      <div class="absolute inset-0 hero-grid pointer-events-none"></div>
-      <!-- Soft Ambient Glow -->
-      <div class="absolute -top-24 right-0 w-96 h-96 bg-brand-cyan/15 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute bottom-0 left-10 w-72 h-72 bg-brand-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- ==================== HERO ==================== -->
+    <section class="bg-ink text-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-20 sm:pt-28 pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-end">
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
-        <div class="max-w-3xl">
-          <!-- Eyebrow Badge -->
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-brand-cyan/35 text-brand-cyan text-xs font-semibold tracking-wider uppercase mb-6">
-            <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
-            US-Based &bull; Serving Clients Nationwide
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs text-slate-400 uppercase tracking-[0.16em]">Infrastructure &nbsp;/&nbsp; Security &nbsp;/&nbsp; AI</p>
+            <h1 class="mt-6 text-[2.6rem] sm:text-6xl lg:text-[4.25rem] font-semibold tracking-tightest leading-[1.02]">
+              Infrastructure, security and AI, handled by senior engineers.
+            </h1>
+            <p class="mt-7 text-lg text-slate-300 leading-relaxed max-w-xl">
+              We design and run cloud and on-premise environments, harden them against real threats, and put AI to work where it actually saves time. You deal directly with the people doing the work.
+            </p>
+            <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <a href="#contact" class="inline-flex items-center px-6 py-3.5 rounded-md bg-accent text-ink font-medium hover:bg-white transition-colors">
+                Book a consultation
+              </a>
+              <a href="#services" class="group inline-flex items-center gap-2 text-slate-200 hover:text-white">
+                See what we do
+                <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
           </div>
 
-          <!-- Headline -->
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] text-white">
-            Enterprise Infrastructure,
-            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-sky-300">
-              Cybersecurity &amp; AI Solutions
-            </span>
-          </h1>
-
-          <!-- Subheadline -->
-          <p class="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
-            Our multidisciplinary team architects resilient cloud infrastructure, defends critical enterprise assets with Zero-Trust security, and deploys secure, practical AI automation built for real-world operations.
-          </p>
-
-          <!-- CTA Buttons -->
-          <div class="mt-10 flex flex-col sm:flex-row gap-4">
-            <a href="#services" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-brand-cyan hover:bg-brand-cyanDark text-brand-navy font-bold text-sm sm:text-base transition-colors shadow-lg shadow-brand-cyan/20">
-              Explore Our Services
-              <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </a>
-            <a href="#contact" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base transition-colors">
-              Get in Touch
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. CORE SERVICES SECTION ==================== -->
-    <section id="services" class="bg-brand-lightBg py-20 sm:py-28">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- Section Header -->
-        <div class="max-w-2xl mx-auto text-center">
-          <span class="text-brand-cyanDark font-semibold text-xs sm:text-sm uppercase tracking-widest">Core Capabilities</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
-            Services Built for Enterprise Scale
-          </h2>
-          <p class="mt-4 text-base sm:text-lg text-brand-slate leading-relaxed">
-            Practical, architecture-first solutions engineered to minimize downtime, reduce risk, and accelerate your organization with secure automation.
-          </p>
-        </div>
-
-        <!-- 3-Column Equal-Height Grid -->
-        <div class="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-
-          <!-- Card 1: IT Infrastructure & Cloud -->
-          <article class="enterprise-card flex flex-col h-full bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
-            <div class="w-12 h-12 rounded-xl bg-brand-navy flex items-center justify-center text-brand-cyan mb-6 flex-shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-brand-navy">IT Infrastructure &amp; Cloud</h3>
-            <p class="mt-3 text-sm sm:text-base text-brand-slate leading-relaxed">
-              Modern, resilient foundations across cloud, hybrid, and on-premise environments designed for performance and uptime.
-            </p>
-            <ul class="mt-6 pt-6 border-t border-slate-100 space-y-3 text-sm text-slate-700 flex-grow">
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></span>
-                <span>Hybrid &amp; Multi-Cloud Architecture</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></span>
-                <span>Network Design &amp; Modernization</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></span>
-                <span>Disaster Recovery &amp; Business Continuity</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></span>
-                <span>Virtualization &amp; Enterprise Systems</span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Card 2: Cybersecurity & Risk Advisory -->
-          <article class="enterprise-card flex flex-col h-full bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
-            <div class="w-12 h-12 rounded-xl bg-brand-navy flex items-center justify-center text-brand-cyan mb-6 flex-shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-brand-navy">Cybersecurity &amp; Risk Advisory</h3>
-            <p class="mt-3 text-sm sm:text-base text-brand-slate leading-relaxed">
-              Defense-in-depth strategies that protect critical enterprise assets, strengthen compliance, and accelerate threat readiness.
-            </p>
-            <ul class="mt-6 pt-6 border-t border-slate-100 space-y-3 text-sm text-slate-700 flex-grow">
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></span>
-                <span>Zero-Trust Architecture &amp; Hardening</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></span>
-                <span>Governance, Risk &amp; Compliance (GRC)</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></span>
-                <span>Incident Response &amp; Resilience</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></span>
-                <span>Vulnerability Assessments &amp; Audits</span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Card 3: AI Services & Enterprise Automation -->
-          <article class="enterprise-card flex flex-col h-full bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
-            <div class="w-12 h-12 rounded-xl bg-brand-navy flex items-center justify-center text-brand-cyan mb-6 flex-shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-brand-navy">AI Services &amp; Enterprise Automation</h3>
-            <p class="mt-3 text-sm sm:text-base text-brand-slate leading-relaxed">
-              Secure, production-ready artificial intelligence tailored to your business data with governance and privacy built in from day one.
-            </p>
-            <ul class="mt-6 pt-6 border-t border-slate-100 space-y-3 text-sm text-slate-700 flex-grow">
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></span>
-                <span>Private &amp; Enterprise AI Deployment</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></span>
-                <span>AI Workflow Automation &amp; Copilots</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></span>
-                <span>AI Security, Governance &amp; Risk Frameworks</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></span>
-                <span>LLM Integration &amp; RAG Architecture</span>
-              </li>
-            </ul>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. OUR TEAM & APPROACH SECTION ==================== -->
-    <section id="about" class="bg-white py-20 sm:py-28">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- 2-Column Balanced Layout -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-          <!-- Left Column: Firm Overview -->
+          <!-- Capability index panel -->
           <div class="lg:col-span-5">
-            <span class="text-brand-cyanDark font-semibold text-xs sm:text-sm uppercase tracking-widest">About Our Firm</span>
-            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight leading-tight">
-              A Multidisciplinary Team of Senior Practitioners
-            </h2>
-            <p class="mt-5 text-base text-brand-slate leading-relaxed">
-              Melo Technology Solutions LLC is a US-based consulting firm built around experienced technical leadership. Rather than handing projects off to junior generalists, our consultants collaborate directly across architecture, security, and AI engineering to deliver cohesive, lasting outcomes.
-            </p>
-            <p class="mt-4 text-base text-brand-slate leading-relaxed">
-              We partner with enterprise IT leaders, growing organizations, and regulated teams nationwide—both remotely and on-site—to modernize complex environments without disrupting day-to-day operations.
-            </p>
-          </div>
-
-          <!-- Right Column: 4 Aligned Role Cards (2x2 Grid) -->
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch">
-
-            <div class="flex flex-col h-full p-6 rounded-2xl bg-brand-lightBg border border-slate-200/80">
-              <div class="w-10 h-10 rounded-lg bg-brand-navy text-brand-cyan flex items-center justify-center mb-4">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/>
-                </svg>
+            <div class="border border-white/10 rounded-lg bg-ink-soft">
+              <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">Practice areas</span>
+                <span class="flex items-center gap-2 font-mono text-[11px] text-slate-400">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Taking new work
+                </span>
               </div>
-              <h3 class="text-base font-bold text-brand-navy">Principal Solutions Architects</h3>
-              <p class="mt-2 text-sm text-brand-slate leading-relaxed">
-                End-to-end enterprise system design, cloud strategy, and technical roadmaps aligned with business growth.
-              </p>
-            </div>
-
-            <div class="flex flex-col h-full p-6 rounded-2xl bg-brand-lightBg border border-slate-200/80">
-              <div class="w-10 h-10 rounded-lg bg-brand-navy text-brand-cyan flex items-center justify-center mb-4">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                </svg>
-              </div>
-              <h3 class="text-base font-bold text-brand-navy">Cybersecurity Engineers</h3>
-              <p class="mt-2 text-sm text-brand-slate leading-relaxed">
-                Zero-Trust implementation, vulnerability remediation, security hardening, and operational threat defense.
-              </p>
-            </div>
-
-            <div class="flex flex-col h-full p-6 rounded-2xl bg-brand-lightBg border border-slate-200/80">
-              <div class="w-10 h-10 rounded-lg bg-brand-navy text-brand-cyan flex items-center justify-center mb-4">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/>
-                </svg>
-              </div>
-              <h3 class="text-base font-bold text-brand-navy">Cloud &amp; Infrastructure Specialists</h3>
-              <p class="mt-2 text-sm text-brand-slate leading-relaxed">
-                High-availability networking, virtualization, hybrid cloud migrations, and disaster recovery engineering.
-              </p>
-            </div>
-
-            <div class="flex flex-col h-full p-6 rounded-2xl bg-brand-lightBg border border-slate-200/80">
-              <div class="w-10 h-10 rounded-lg bg-brand-navy text-brand-cyan flex items-center justify-center mb-4">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
-                </svg>
-              </div>
-              <h3 class="text-base font-bold text-brand-navy">AI Architects &amp; Automation Engineers</h3>
-              <p class="mt-2 text-sm text-brand-slate leading-relaxed">
-                Private LLM deployments, RAG pipelines, intelligent workflow automation, and enterprise AI governance.
-              </p>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- 3 Value Highlights Row -->
-        <div class="mt-16 pt-12 border-t border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div class="flex items-start gap-4">
-            <div class="w-2.5 h-2.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></div>
-            <div>
-              <h3 class="text-base font-bold text-brand-navy">Enterprise-Grade Rigor</h3>
-              <p class="mt-1 text-sm text-brand-slate leading-relaxed">
-                Structured methodologies, clean documentation, and resilient designs engineered to scale with your business.
-              </p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-4">
-            <div class="w-2.5 h-2.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></div>
-            <div>
-              <h3 class="text-base font-bold text-brand-navy">Security-First Delivery</h3>
-              <p class="mt-1 text-sm text-brand-slate leading-relaxed">
-                Zero-Trust principles and privacy governance are woven into every infrastructure and AI engagement from day one.
-              </p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-4">
-            <div class="w-2.5 h-2.5 rounded-full bg-brand-cyan mt-2 flex-shrink-0"></div>
-            <div>
-              <h3 class="text-base font-bold text-brand-navy">Direct Senior Access</h3>
-              <p class="mt-1 text-sm text-brand-slate leading-relaxed">
-                Work directly with our experienced architects and engineers—no layers of account managers slowing down execution.
-              </p>
+              <ul class="divide-y divide-white/10">
+                <li class="px-6 py-5 flex gap-5">
+                  <span class="font-mono text-sm text-accent pt-0.5">01</span>
+                  <div>
+                    <div class="font-medium">Infrastructure &amp; Cloud</div>
+                    <div class="mt-1 text-sm text-slate-400">Hybrid and multi-cloud, networks, recovery.</div>
+                  </div>
+                </li>
+                <li class="px-6 py-5 flex gap-5">
+                  <span class="font-mono text-sm text-accent pt-0.5">02</span>
+                  <div>
+                    <div class="font-medium">Cybersecurity &amp; Risk</div>
+                    <div class="mt-1 text-sm text-slate-400">Zero Trust, compliance, incident response.</div>
+                  </div>
+                </li>
+                <li class="px-6 py-5 flex gap-5">
+                  <span class="font-mono text-sm text-accent pt-0.5">03</span>
+                  <div>
+                    <div class="font-medium">AI &amp; Automation</div>
+                    <div class="mt-1 text-sm text-slate-400">Private AI, workflow automation, governance.</div>
+                  </div>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
 
+        <!-- Facts strip -->
+        <dl class="mt-20 pt-10 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6">
+          <div>
+            <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500">Coverage</dt>
+            <dd class="mt-2 text-white">Nationwide, remote and on-site</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500">Team</dt>
+            <dd class="mt-2 text-white">Senior practitioners only</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500">Default</dt>
+            <dd class="mt-2 text-white">Security built in, not bolted on</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500">Response</dt>
+            <dd class="mt-2 text-white">Within one business day</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <!-- ==================== 5. CONTACT SECTION ==================== -->
-    <section id="contact" class="bg-brand-lightBg py-20 sm:py-28">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- ==================== SERVICES ==================== -->
+    <section id="services" class="bg-paper py-24 sm:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
 
-        <!-- Centered 2-Column Card -->
-        <div class="bg-white rounded-2xl shadow-xl shadow-brand-navy/5 border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent-deep">01 &mdash; Services</p>
+            <h2 class="mt-4 text-4xl sm:text-5xl font-semibold tracking-tightest leading-[1.05]">What we do</h2>
+          </div>
+          <p class="lg:col-span-5 text-muted text-lg leading-relaxed">
+            Three practices that work as one team, so your network, your security and your automation are designed together instead of patched together later.
+          </p>
+        </div>
 
-          <!-- Left Column: Contact Details -->
-          <div class="lg:col-span-5 bg-brand-navy text-white p-8 sm:p-10 flex flex-col justify-between">
-            <div>
-              <span class="text-brand-cyan font-semibold text-xs uppercase tracking-widest">Get in Touch</span>
-              <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Start a Conversation
-              </h2>
-              <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
-                Tell our team about your infrastructure, cybersecurity, or AI goals. We will respond promptly to coordinate a discovery call.
+        <div class="mt-16 border-t border-ink/15">
+
+          <!-- Service 1 -->
+          <article class="service-row grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 py-12 border-b border-ink/15 hover:bg-white/60 lg:px-4 lg:-mx-4">
+            <div class="lg:col-span-1 font-mono text-sm text-muted">01</div>
+            <div class="lg:col-span-5">
+              <h3 class="text-2xl font-semibold tracking-tight">Infrastructure &amp; Cloud</h3>
+              <p class="mt-3 text-muted leading-relaxed max-w-md">
+                Reliable foundations across cloud, hybrid and on-premise environments, built for performance and uptime and documented so your team can run them.
               </p>
+            </div>
+            <ul class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-[15px] lg:pt-1.5">
+              <li class="flex gap-3"><span class="text-accent-deep">&mdash;</span>Hybrid and multi-cloud architecture</li>
+              <li class="flex gap-3"><span class="text-accent-deep">&mdash;</span>Network design and modernization</li>
+              <li class="flex gap-3"><span class="text-accent-deep">&mdash;</span>Disaster recovery and continuity</li>
+              <li class="flex gap-3"><span class="text-accent-deep">&mdash;</span>Virtualization and enterprise systems</li>
+            </ul>
+          </article>
 
-              <div class="mt-8 space-y-6">
-                <div class="flex items-start gap-3.5">
-                  <div class="w-10 h-10 rounded-lg bg-white/10 text-brand-cyan flex items-center justify-center flex-shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Email Inquiries</div>
-                    <a href="mailto:info@meloit.com" class="text-base font-semibold text-white hover:text-brand-cyan transition-colors">
-                      info@meloit.com
-                    </a>
-                  </div>
-                </div>
+          <!-- Service 2 -->
+          <article class="service-row grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 py-12 border-b border-ink/15 hover:bg-white/60 lg:px-4 lg:-mx-4">
+            <div class="lg:col-span-1 font-mono text-sm text-muted">02</div>
+            <div class="lg:col-span-5">
+              <h3 class="text-2xl font-semibold tracking-tight">Cybersecurity &amp; Risk Advisory</h3>
+              <p class="mt-3 text-muted leading-relaxed max-w-md">
+                Layered defenses that protect what matters most, close compliance gaps and leave you ready to respond when something goes wrong.
+              </p>
+            </div>
+            <ul class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-[15px] lg:pt-1.5">
+              <li class="flex gap-3"><span class="text-accent-deep">&mdash;</span>Zero Trust architecture and hardening</li>
+              <li class="flex gap-3"><span class="text-accent-deep">&mdash;</span>Governance, risk and compliance</li>
+              <li class="flex gap-3"><span class="text-accent-deep">&mdash;</span>Incident response and resilience</li>
+              <li class="flex gap-3"><span class="text-accent-deep">&mdash;</span>Vulnerability assessments and audits</li>
+            </ul>
+          </article>
 
-                <div class="flex items-start gap-3.5">
-                  <div class="w-10 h-10 rounded-lg bg-white/10 text-brand-cyan flex items-center justify-center flex-shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Service Area</div>
-                    <div class="text-sm sm:text-base font-medium text-slate-200">
-                      US-Based &bull; Nationwide Remote &amp; On-Site Engagements
-                    </div>
-                  </div>
-                </div>
+          <!-- Service 3 -->
+          <article class="service-row grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 py-12 border-b border-ink/15 hover:bg-white/60 lg:px-4 lg:-mx-4">
+            <div class="lg:col-span-1 font-mono text-sm text-muted">03</div>
+            <div class="lg:col-span-5">
+              <h3 class="text-2xl font-semibold tracking-tight">AI Services &amp; Automation</h3>
+              <p class="mt-3 text-muted leading-relaxed max-w-md">
+                Production-ready AI that works with your own data, with access controls, privacy and governance in place before anything goes live.
+              </p>
+            </div>
+            <ul class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-[15px] lg:pt-1.5">
+              <li class="flex gap-3"><span class="text-accent-deep">&mdash;</span>Private and enterprise AI deployment</li>
+              <li class="flex gap-3"><span class="text-accent-deep">&mdash;</span>Workflow automation and copilots</li>
+              <li class="flex gap-3"><span class="text-accent-deep">&mdash;</span>AI security and governance frameworks</li>
+              <li class="flex gap-3"><span class="text-accent-deep">&mdash;</span>LLM integration and RAG architecture</li>
+            </ul>
+          </article>
 
-                <div class="flex items-start gap-3.5">
-                  <div class="w-10 h-10 rounded-lg bg-white/10 text-brand-cyan flex items-center justify-center flex-shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Response Time</div>
-                    <div class="text-sm sm:text-base font-medium text-slate-200">
-                      Typically within 1 business day
-                    </div>
-                  </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== APPROACH ==================== -->
+    <section id="approach" class="bg-white py-24 sm:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent-deep">02 &mdash; Approach</p>
+          <h2 class="mt-4 text-4xl sm:text-5xl font-semibold tracking-tightest leading-[1.05]">How an engagement runs</h2>
+          <p class="mt-6 text-muted text-lg leading-relaxed">
+            Clear steps, written deliverables at each stage, and no surprises on scope. Most work follows the same four phases.
+          </p>
+        </div>
+
+        <ol class="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-lg overflow-hidden">
+          <li class="bg-white p-8 group">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm text-muted">Step 1</span>
+              <span class="w-8 h-px bg-line group-hover:bg-accent group-hover:w-12 transition-all"></span>
+            </div>
+            <h3 class="mt-10 text-xl font-semibold tracking-tight">Assess</h3>
+            <p class="mt-3 text-[15px] text-muted leading-relaxed">
+              We review your environment, risks and goals, then give you a plain written picture of where you stand.
+            </p>
+          </li>
+          <li class="bg-white p-8 group">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm text-muted">Step 2</span>
+              <span class="w-8 h-px bg-line group-hover:bg-accent group-hover:w-12 transition-all"></span>
+            </div>
+            <h3 class="mt-10 text-xl font-semibold tracking-tight">Plan</h3>
+            <p class="mt-3 text-[15px] text-muted leading-relaxed">
+              A practical roadmap with priorities, costs and trade-offs laid out, so decisions are straightforward.
+            </p>
+          </li>
+          <li class="bg-white p-8 group">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm text-muted">Step 3</span>
+              <span class="w-8 h-px bg-line group-hover:bg-accent group-hover:w-12 transition-all"></span>
+            </div>
+            <h3 class="mt-10 text-xl font-semibold tracking-tight">Implement</h3>
+            <p class="mt-3 text-[15px] text-muted leading-relaxed">
+              Senior engineers do the work with change control and documentation, keeping day-to-day operations running.
+            </p>
+          </li>
+          <li class="bg-white p-8 group">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm text-muted">Step 4</span>
+              <span class="w-8 h-px bg-line group-hover:bg-accent group-hover:w-12 transition-all"></span>
+            </div>
+            <h3 class="mt-10 text-xl font-semibold tracking-tight">Support</h3>
+            <p class="mt-3 text-[15px] text-muted leading-relaxed">
+              Ongoing advisory and improvement, or a clean handover to your internal team with everything they need.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== TEAM ==================== -->
+    <section id="about" class="bg-ink text-white py-24 sm:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10">
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent">03 &mdash; Team</p>
+            <h2 class="mt-4 text-4xl sm:text-5xl font-semibold tracking-tightest leading-[1.05]">
+              Senior people, start to finish.
+            </h2>
+            <p class="mt-7 text-slate-300 leading-relaxed">
+              OmniSight Technology Solutions LLC is a US-based consulting firm built around experienced technical leadership. Projects aren't handed off to junior generalists. Our consultants work together across architecture, security and AI engineering, so the result holds together.
+            </p>
+            <p class="mt-4 text-slate-300 leading-relaxed">
+              We work with enterprise IT leaders, growing organizations and regulated teams across the country, remotely and on-site, to modernize complex environments without disrupting daily operations.
+            </p>
+          </div>
+
+          <dl class="lg:col-span-6 lg:col-start-7 divide-y divide-white/10 border-y border-white/10">
+            <div class="py-7 grid grid-cols-1 sm:grid-cols-5 gap-2 sm:gap-6">
+              <dt class="sm:col-span-2 font-medium">Principal Solutions Architects</dt>
+              <dd class="sm:col-span-3 text-[15px] text-slate-400 leading-relaxed">System design, cloud strategy and technical roadmaps tied to where the business is going.</dd>
+            </div>
+            <div class="py-7 grid grid-cols-1 sm:grid-cols-5 gap-2 sm:gap-6">
+              <dt class="sm:col-span-2 font-medium">Cybersecurity Engineers</dt>
+              <dd class="sm:col-span-3 text-[15px] text-slate-400 leading-relaxed">Zero Trust implementation, vulnerability remediation, hardening and day-to-day threat defense.</dd>
+            </div>
+            <div class="py-7 grid grid-cols-1 sm:grid-cols-5 gap-2 sm:gap-6">
+              <dt class="sm:col-span-2 font-medium">Cloud &amp; Infrastructure Specialists</dt>
+              <dd class="sm:col-span-3 text-[15px] text-slate-400 leading-relaxed">High-availability networking, virtualization, hybrid cloud migrations and disaster recovery.</dd>
+            </div>
+            <div class="py-7 grid grid-cols-1 sm:grid-cols-5 gap-2 sm:gap-6">
+              <dt class="sm:col-span-2 font-medium">AI Architects &amp; Automation Engineers</dt>
+              <dd class="sm:col-span-3 text-[15px] text-slate-400 leading-relaxed">Private LLM deployments, RAG pipelines, workflow automation and AI governance.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Principles -->
+        <div class="mt-24 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
+          <div>
+            <div class="font-mono text-sm text-accent">/01</div>
+            <h3 class="mt-4 text-lg font-semibold">Rigor you can audit</h3>
+            <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Structured methods, clean documentation and designs that scale with the business.</p>
+          </div>
+          <div>
+            <div class="font-mono text-sm text-accent">/02</div>
+            <h3 class="mt-4 text-lg font-semibold">Security from day one</h3>
+            <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">Zero Trust principles and privacy controls are part of every infrastructure and AI engagement.</p>
+          </div>
+          <div>
+            <div class="font-mono text-sm text-accent">/03</div>
+            <h3 class="mt-4 text-lg font-semibold">Direct access</h3>
+            <p class="mt-2 text-[15px] text-slate-400 leading-relaxed">You work with the architects and engineers themselves. No layers of account managers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORKING TOGETHER + FAQ ==================== -->
+    <section id="faq" class="bg-paper py-24 sm:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-10">
+
+          <!-- Ways to engage -->
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent-deep">04 &mdash; Working together</p>
+            <h2 class="mt-4 text-4xl sm:text-5xl font-semibold tracking-tightest leading-[1.05]">Ways to engage</h2>
+
+            <div class="mt-12 space-y-4">
+              <div class="bg-white border border-line rounded-lg p-6">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h3 class="font-semibold">Assessment</h3>
+                  <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Fixed scope</span>
                 </div>
+                <p class="mt-2 text-[15px] text-muted leading-relaxed">A focused review of your infrastructure, security posture or AI readiness, with findings and a prioritized roadmap.</p>
+              </div>
+              <div class="bg-white border border-line rounded-lg p-6">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h3 class="font-semibold">Project</h3>
+                  <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Defined outcome</span>
+                </div>
+                <p class="mt-2 text-[15px] text-muted leading-relaxed">A migration, network redesign, Zero Trust rollout or AI deployment, delivered against an agreed plan.</p>
+              </div>
+              <div class="bg-white border border-line rounded-lg p-6">
+                <div class="flex items-baseline justify-between gap-4">
+                  <h3 class="font-semibold">Ongoing advisory</h3>
+                  <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Retained</span>
+                </div>
+                <p class="mt-2 text-[15px] text-muted leading-relaxed">A senior team on call for architecture decisions, security leadership and steady improvement.</p>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Client-Side Contact Form -->
-          <div class="lg:col-span-7 p-8 sm:p-10">
-            <form id="contactForm" class="space-y-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- FAQ -->
+          <div class="lg:col-span-6 lg:col-start-7">
+            <h2 class="text-sm font-medium text-muted lg:mt-[4.6rem]">Common questions</h2>
+            <div class="mt-6 border-t border-ink/15">
+              <details class="border-b border-ink/15 group">
+                <summary class="flex items-center justify-between gap-6 py-6 cursor-pointer">
+                  <span class="text-lg font-medium">Do you work on-site or only remotely?</span>
+                  <span class="faq-icon text-2xl font-light text-muted leading-none">+</span>
+                </summary>
+                <p class="pb-6 -mt-1 text-muted leading-relaxed max-w-xl">Both. We're US-based and take on remote and on-site engagements nationwide. Many projects mix the two: on-site for discovery and cutovers, remote for the rest.</p>
+              </details>
+              <details class="border-b border-ink/15">
+                <summary class="flex items-center justify-between gap-6 py-6 cursor-pointer">
+                  <span class="text-lg font-medium">Who will actually do the work?</span>
+                  <span class="faq-icon text-2xl font-light text-muted leading-none">+</span>
+                </summary>
+                <p class="pb-6 -mt-1 text-muted leading-relaxed max-w-xl">Senior architects and engineers, the same people you meet at the start. We don't sell with senior staff and then hand delivery to a junior team.</p>
+              </details>
+              <details class="border-b border-ink/15">
+                <summary class="flex items-center justify-between gap-6 py-6 cursor-pointer">
+                  <span class="text-lg font-medium">Are you a fit for smaller or growing organizations?</span>
+                  <span class="faq-icon text-2xl font-light text-muted leading-none">+</span>
+                </summary>
+                <p class="pb-6 -mt-1 text-muted leading-relaxed max-w-xl">Yes. We work with enterprise IT departments and with growing organizations that need enterprise-quality design without building a large internal team.</p>
+              </details>
+              <details class="border-b border-ink/15">
+                <summary class="flex items-center justify-between gap-6 py-6 cursor-pointer">
+                  <span class="text-lg font-medium">How do you handle our data in AI projects?</span>
+                  <span class="faq-icon text-2xl font-light text-muted leading-none">+</span>
+                </summary>
+                <p class="pb-6 -mt-1 text-muted leading-relaxed max-w-xl">Access controls, privacy and governance are designed in before anything goes live. Where it matters, we deploy private models so your data stays inside your environment.</p>
+              </details>
+              <details class="border-b border-ink/15">
+                <summary class="flex items-center justify-between gap-6 py-6 cursor-pointer">
+                  <span class="text-lg font-medium">How quickly can we get started?</span>
+                  <span class="faq-icon text-2xl font-light text-muted leading-none">+</span>
+                </summary>
+                <p class="pb-6 -mt-1 text-muted leading-relaxed max-w-xl">We typically reply within one business day to set up a discovery call. From there, we agree on scope and a start date that works for your team.</p>
+              </details>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="bg-white py-24 sm:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10">
+
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent-deep">05 &mdash; Contact</p>
+            <h2 class="mt-4 text-4xl sm:text-5xl font-semibold tracking-tightest leading-[1.05]">
+              Tell us about your environment.
+            </h2>
+            <p class="mt-6 text-muted text-lg leading-relaxed max-w-md">
+              Share what you're working on, whether that's infrastructure, security or AI, and we'll set up a discovery call.
+            </p>
+
+            <dl class="mt-12 border-t border-line divide-y divide-line">
+              <div class="py-5 flex items-baseline justify-between gap-6">
+                <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Email</dt>
+                <dd><a href="mailto:info@omnisightit.com" class="font-medium hover:text-accent-deep transition-colors">info@omnisightit.com</a></dd>
+              </div>
+              <div class="py-5 flex items-baseline justify-between gap-6">
+                <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Service area</dt>
+                <dd class="text-right">US-based, nationwide remote &amp; on-site</dd>
+              </div>
+              <div class="py-5 flex items-baseline justify-between gap-6">
+                <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Response</dt>
+                <dd class="text-right">Usually within one business day</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="lg:col-span-6 lg:col-start-7">
+            <form id="contactForm" class="bg-paper border border-line rounded-lg p-6 sm:p-10 space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label for="name" class="block text-sm font-semibold text-brand-navy mb-1.5">Full Name</label>
+                  <label for="name" class="block text-sm font-medium mb-2">Full name</label>
                   <input id="name" name="name" type="text" required placeholder="Your name"
-                         class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 transition" />
+                         class="w-full px-4 py-3 rounded-md border border-line bg-white text-[15px] placeholder-slate-400 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink transition" />
                 </div>
                 <div>
-                  <label for="company" class="block text-sm font-semibold text-brand-navy mb-1.5">Company / Organization</label>
+                  <label for="company" class="block text-sm font-medium mb-2">Company</label>
                   <input id="company" name="company" type="text" required placeholder="Organization name"
-                         class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 transition" />
+                         class="w-full px-4 py-3 rounded-md border border-line bg-white text-[15px] placeholder-slate-400 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink transition" />
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label for="email" class="block text-sm font-semibold text-brand-navy mb-1.5">Work Email</label>
+                  <label for="email" class="block text-sm font-medium mb-2">Work email</label>
                   <input id="email" name="email" type="email" required placeholder="name@company.com"
-                         class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 transition" />
+                         class="w-full px-4 py-3 rounded-md border border-line bg-white text-[15px] placeholder-slate-400 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink transition" />
                 </div>
                 <div>
-                  <label for="service" class="block text-sm font-semibold text-brand-navy mb-1.5">Service Interest</label>
+                  <label for="service" class="block text-sm font-medium mb-2">Area of interest</label>
                   <select id="service" name="service"
-                          class="w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 transition">
-                    <option value="IT Infrastructure & Cloud">IT Infrastructure &amp; Cloud</option>
+                          class="w-full px-4 py-3 rounded-md border border-line bg-white text-[15px] focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink transition">
+                    <option value="IT Infrastructure & Cloud">Infrastructure &amp; Cloud</option>
                     <option value="Cybersecurity & Risk Advisory">Cybersecurity &amp; Risk Advisory</option>
-                    <option value="AI Services & Enterprise Automation">AI Services &amp; Enterprise Automation</option>
-                    <option value="General Consultation">General Consultation</option>
+                    <option value="AI Services & Enterprise Automation">AI Services &amp; Automation</option>
+                    <option value="General Consultation">General consultation</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label for="details" class="block text-sm font-semibold text-brand-navy mb-1.5">Project Details</label>
-                <textarea id="details" name="details" rows="4" required placeholder="Briefly describe your goals, environment, or timeline..."
-                          class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/20 transition resize-y"></textarea>
+                <label for="details" class="block text-sm font-medium mb-2">Project details</label>
+                <textarea id="details" name="details" rows="5" required placeholder="Your goals, current environment, timeline..."
+                          class="w-full px-4 py-3 rounded-md border border-line bg-white text-[15px] placeholder-slate-400 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink transition resize-y"></textarea>
               </div>
 
-              <button type="submit"
-                      class="w-full py-3.5 px-6 rounded-lg bg-brand-navy hover:bg-brand-navyLight text-white font-semibold text-sm sm:text-base transition-colors shadow-sm cursor-pointer">
-                Send Inquiry
-              </button>
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <p class="text-sm text-muted">Opens your email app with the details filled in.</p>
+                <button type="submit"
+                        class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-ink text-white font-medium hover:bg-ink-soft transition-colors cursor-pointer">
+                  Send inquiry <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
 
-              <!-- Friendly Confirmation Banner -->
-              <div id="formConfirmation" class="hidden p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm leading-relaxed" role="status" aria-live="polite">
-                <strong>Thank you!</strong> Your email client is opening with a pre-filled inquiry to <strong>info@meloit.com</strong>. If it did not open automatically, please email us directly at <a href="mailto:info@meloit.com" class="underline font-semibold">info@meloit.com</a>.
+              <div id="formConfirmation" class="hidden p-4 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm leading-relaxed" role="status" aria-live="polite">
+                <strong>Thank you.</strong> Your email app is opening with a pre-filled message to <strong>info@omnisightit.com</strong>. If it didn't open, email us directly at <a href="mailto:info@omnisightit.com" class="underline font-medium">info@omnisightit.com</a>.
               </div>
             </form>
           </div>
@@ -514,42 +542,66 @@
 
   </main>
 
-  <!-- ==================== 6. FOOTER ==================== -->
-  <footer class="bg-brand-navy border-t border-white/10 text-slate-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-ink text-slate-400">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-20 pb-10">
+      <div class="grid grid-cols-2 md:grid-cols-12 gap-10">
 
-        <!-- Footer Logo & Name -->
-        <div class="flex items-center gap-3">
-          <svg class="w-8 h-8 flex-shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M32 4L8 12.5V30.5C8 44.8 18.2 55.9 32 60C45.8 55.9 56 44.8 56 30.5V12.5L32 4Z" fill="#0F2942" stroke="#00C2FF" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M18 43V22L32 35L46 22V43" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="18" cy="22" r="3" fill="#00C2FF"/>
-            <circle cx="46" cy="22" r="3" fill="#00C2FF"/>
-            <circle cx="32" cy="35" r="3.2" fill="#00C2FF"/>
-          </svg>
-          <span class="text-white font-bold text-sm tracking-wide">Melo Technology Solutions LLC</span>
+        <div class="col-span-2 md:col-span-5">
+          <div class="flex items-center gap-3">
+            <svg class="w-9 h-9 flex-shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M32 4L8 12.5V30.5C8 44.8 18.2 55.9 32 60C45.8 55.9 56 44.8 56 30.5V12.5L32 4Z" fill="#0F2942" stroke="#00C2FF" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="32" cy="31" r="13" stroke="#FFFFFF" stroke-width="3.2"/>
+              <circle cx="32" cy="18" r="3" fill="#00C2FF"/>
+              <circle cx="45" cy="31" r="3" fill="#00C2FF"/>
+              <circle cx="32" cy="31" r="3.2" fill="#00C2FF"/>
+            </svg>
+            <span class="text-white font-semibold">OmniSight Technology Solutions</span>
+          </div>
+          <p class="mt-5 text-[15px] leading-relaxed max-w-sm">
+            Infrastructure, cybersecurity and AI consulting from senior engineers. US-based, serving clients nationwide.
+          </p>
         </div>
 
-        <!-- Quick Anchor Links -->
-        <nav class="flex flex-wrap items-center justify-center gap-6 text-sm" aria-label="Footer Navigation">
-          <a href="#services" class="hover:text-brand-cyan transition-colors">Services</a>
-          <a href="#about" class="hover:text-brand-cyan transition-colors">About / Team</a>
-          <a href="#contact" class="hover:text-brand-cyan transition-colors">Contact</a>
-          <a href="mailto:info@meloit.com" class="text-brand-cyan hover:underline font-medium">info@meloit.com</a>
-        </nav>
-
-        <!-- Copyright -->
-        <div class="text-xs text-slate-400 text-center md:text-right">
-          &copy; 2027 Melo Technology Solutions LLC. All rights reserved.
+        <div class="md:col-span-2">
+          <h3 class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500">Services</h3>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li><a href="#services" class="hover:text-white transition-colors">Infrastructure &amp; Cloud</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Cybersecurity</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">AI &amp; Automation</a></li>
+          </ul>
         </div>
 
+        <div class="md:col-span-2">
+          <h3 class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500">Company</h3>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li><a href="#approach" class="hover:text-white transition-colors">Approach</a></li>
+            <li><a href="#about" class="hover:text-white transition-colors">Team</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-2 md:col-span-3">
+          <h3 class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500">Contact</h3>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li><a href="mailto:info@omnisightit.com" class="text-white hover:text-accent transition-colors">info@omnisightit.com</a></li>
+            <li>Remote &amp; on-site, nationwide</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-xs">
+        <p>&copy; <span id="year">2026</span> OmniSight Technology Solutions LLC. All rights reserved.</p>
+        <a href="#top" class="hover:text-white transition-colors">Back to top &uarr;</a>
       </div>
     </div>
   </footer>
 
   <!-- ==================== CLIENT-SIDE INTERACTIVITY ==================== -->
   <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
     // Mobile menu toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -574,7 +626,7 @@
       });
     });
 
-    // Client-side Contact Form -> mailto:info@meloit.com
+    // Client-side Contact Form -> mailto:info@omnisightit.com
     const contactForm = document.getElementById('contactForm');
     const formConfirmation = document.getElementById('formConfirmation');
 
@@ -598,12 +650,9 @@
         details
       ].join('\n');
 
-      const mailtoUrl = `mailto:info@meloit.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailtoUrl = `mailto:info@omnisightit.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-      // Show friendly confirmation message
       formConfirmation.classList.remove('hidden');
-
-      // Open default email client with pre-filled details
       window.location.href = mailtoUrl;
     });
   </script>

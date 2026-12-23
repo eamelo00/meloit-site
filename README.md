@@ -1,2 +1,2 @@
 # meloit-site
-Website for Melo IT
+Website for OmniSight IT
